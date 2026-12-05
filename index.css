@@ -1,0 +1,797 @@
+
+/* MARK: De basis van de pagina */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* MARK: De bovenkant van de pagina */
+header {
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin-left: 2px;
+    margin-right: 16px;
+}
+
+header h1 {
+    flex: 1;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 0;  
+}
+
+/* MARK: Hamburger-menu zonder JavaScript */
+#menu-toggle {
+    display: none;
+}
+
+.menu-button {
+    cursor: pointer;
+    display: block;
+}
+
+/* MARK: Het menu is standaard verborgen */
+header nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* MARK: Het menu verschijnt na klikken */
+#menu-toggle:checked ~ nav {
+    display: flex;
+}
+
+/* MARK: De links in het menu */
+header nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+}
+
+/* MARK: De inhoud van de pagina */
+main {
+    padding: 20px;
+    padding-bottom: 135px;
+}
+
+main h2 {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.welcome {
+    text-align: center;
+    font-weight: 300;
+    font-size: 22px;
+    margin-top: -20px;
+    margin-bottom: 35px;
+}
+
+/* MARK: De drie gekleurde blokken */
+.welcome-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+    row-gap: 18px;
+    margin: 20px 0;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
+.colleagues,
+.opportunities, 
+.events {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    padding: 12px;
+    margin: 0;
+    border-radius: 12px;
+    font-weight: normal;
+    text-align: center;
+    box-shadow: 0 4px 0 var(--button-shadow);
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.colleagues {
+    background-color: var(--background-pink-light);
+}
+
+.events {
+    grid-column: 1 / -1;
+    min-height: 65px;
+    margin-top: -20px;
+    background-color: var(--background-blue-light);
+}
+
+.opportunities {
+    background-color: var(--background-green-light);
+    min-width: 155px;
+}
+
+/* MARK: De aanbevolen inhoud */
+main section {
+    margin-top: 25px;
+}
+
+.recommended h2 {
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 8px;
+    margin-top: 2px;
+}
+
+.recommended > p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+/* MARK: De filterbalk */
+.filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.filter select {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.filter button {
+    border: none;
+    background-color: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* MARK: De rij waarin de kaarten staan */
+.cards {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.cards .card {
+    flex-shrink: 0; /*zodat de kaartjes de breedte van de styleguid krijgen */
+}
+
+.cards::-webkit-scrollbar {
+    display: none;
+}
+
+/* MARK: Alle kaarten krijgen dezelfde grootte */
+
+
+/* MARK: Anthony Martina */
+.anthony-card h3 {
+    font-size: 20px;
+}
+
+.anthony-card h4 {
+    padding-top: 8px;
+}
+
+.anthony-card .top p {
+    font-size: 16px;
+}
+
+
+/* MARK: De naam en knoppen bovenaan de kaart */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.top button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* MARK: De swipe-indicatie onder de kaarten */
+.swipe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    font-size: 14px;
+    margin: 16px 0 28px;
+    margin-bottom: 25px;
+}
+
+.swipe svg {
+    margin-bottom: 20px;
+}
+
+/* MARK: De navigatiebalk onderaan */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--background-light);
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    height: 75px;
+    padding: 12px 0;
+    z-index: 1001;
+}
+
+/* MARK: De icoontjes onderaan */
+footer a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+footer svg {
+    width: 40px;
+    height: 40px;
+}
+
+.bookmarked {
+    margin-top: 35px;
+}
+
+.bookmarked h2 {
+    font-size: 18px;
+    margin-top: -15px;
+}
+
+/* MARK: Header: logo en hamburgermenu */
+header > svg,
+header > img {
+    flex-shrink: 0;
+}
+
+.menu-button {
+    flex-shrink: 0;
+}
+
+
+.card h3 {
+    font-size: 16px;
+    margin: 0 0 4px;
+}
+
+.card h4 {
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 24px 0 16px;
+}
+
+.card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.card-actions button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile img {
+    width: 75px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 40px;
+}
+
+/* MARK: Medische gegevens in de kaarten */
+.details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.detail p {
+    margin: 0;
+}
+
+/* MARK: Knoppen bovenaan de kaart */
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.card-actions button {
+    padding: 4px;
+}
+
+/* MARK: Button onder de medische gegevens */
+
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* MARK: Webinar-kaart */
+.webinar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* MARK: Knoppen rechtsboven */
+.webinar-card > .top {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: 24px;
+}
+
+/* MARK: Datum en evenementinformatie */
+.webinar-card .event-details {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    margin: 0;
+    min-width: 0;
+}
+
+/* MARK: Datum en dag */
+.webinar-card .event-details > div:first-child {
+    border-radius: 10px;
+    padding: 15px 15px;
+    width: 75px;
+    height: 70px;
+    text-align: center;
+    background: linear-gradient(#f2f2f2 60%, #cdede9 40%)
+}
+
+.webinar-card .event-details > div:first-child p {
+    font-weight: bold;
+    position: relative;
+    top: 8px;
+    font-size: 13px;
+    margin-left: 2px;
+}
+
+.webinar-card .event-details > div:first-child strong {
+    font-size: 20px;
+    position: relative;
+    bottom: 4px;
+    right: 1px;
+}
+
+/* MARK: Alle informatie bij de datum */
+.webinar-card .event-details p {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0 0 3px;
+    overflow-wrap: break-word;
+    margin-left: -10px;
+}
+
+/* MARK: Webinar-titel */
+.webinar-card h4 {
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 4px 0 0;
+    overflow-wrap: break-word;
+}
+
+/* MARK: Deelnemers */
+.webinar-card > p {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 4px 0 0;
+}
+
+.comments {
+    font-size: 14px;
+    margin: 0;
+}
+
+.topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* MARK: Noor Becker - vraagkaart */
+.question-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* MARK: Naam en knoppen bovenaan */
+.question-card > .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.question-card > .top h3 {
+    font-size: 16px;
+    margin: 0 0 4px;
+}
+
+.question-card > .top p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* MARK: Titel van de vraag */
+.question-card h4 {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 8px 0 0;
+    overflow-wrap: break-word;
+    font-weight: bold;
+}
+
+/* MARK: Aantal reacties */
+.question-card .comments {
+    font-size: 14px;
+    margin: 0;
+    margin-top: -5px;
+}
+
+/* MARK: Onderwerpen */
+.question-card .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+.question-card .mesh-terms {
+    display: flex;
+    flex-wrap: nowrap; /*zodat ze naast elkaar staan*/
+    overflow: hidden; /*zodat de 2e li in de kaart blijft*/
+}
+
+/* MARK: Elise Thompson - profielkaart */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* MARK: Profielfoto, naam en knoppen */
+.profile-card > .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.profile-card .profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-card .profile > img,
+.profile-card .profile > svg {
+    width: 80px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 45px;
+    flex-shrink: 0;
+    margin-top: -8px;
+    margin-bottom: 15px;
+}
+
+.profile-card .profile h3 {
+    font-size: 20px;
+    margin: 0 0 4px;
+    margin-top: 20px;
+}
+
+.profile-card .profile p {
+    font-size: 15px;
+    margin: 0;
+    margin-bottom: 20px;
+}
+
+/* MARK: Knoppen rechtsboven */
+.profile-card .card-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* MARK: Medische gegevens */
+.profile-card .details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.profile-card .detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.profile-card .detail svg {
+    width: 15px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.profile-card .detail p {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+/* MARK: Daniel Kim - quote kaart */
+.quote-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.quote-card > .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.quote-card > .top h3 {
+    font-size: 20px;
+    margin: 0 0 4px;
+}
+
+.quote-card > .top p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.quote-card .details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: -5px;
+}
+
+.quote-card .detail svg {
+    width: 16px;
+    height: 16px;
+}
+
+.quote-card .detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quote-card .detail p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* MARK: Elise Thompson*/
+/* MARK: Minder ruimte aan de zijkanten */
+.profile-card {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* MARK: Naam en functie lager naast de foto */
+.profile-card .profile > div {
+    padding-top: 35px;
+}
+
+/* MARK: Medische gegevens: tekst op één regel */
+.profile-card .detail {
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.profile-card .detail p {
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+/* MARK: Labels van Anthony */
+.card {
+    position: relative;
+    margin-top: 40px;
+}
+
+.card .card-labels {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    position: absolute;
+    top: -40px;
+    left: 20px;
+    z-index: 2;
+}
+
+.card .label-project,
+.card .label-internship {
+    padding: 10px 14px;
+    border-radius: 13px 13px 0 0;
+    font-size: 16px;
+    line-height: 20px;
+}
+
+.card .label-project {
+    background-color: var(--background-pink);
+}
+
+.card .label-internship {
+    background-color: var(--background-pink-light);
+}
+
+/* MARK: Question card labels */
+.card .label-open-question {
+    padding: 10px 14px;
+    border-radius: 13px 13px 0 0;
+    font-size: 16px;
+    line-height: 20px;
+    background-color: var(--background-blue);
+}
+
+/* MARK: Webinar card labels */
+.webinar-card .label-webinar {
+    padding: 10px 14px;
+    border-radius: 13px 13px 0 0;
+    font-size: 16px;
+    line-height: 20px;
+    background-color: var(--background-blue-light);
+}
+
+/* MARK: Pop-up Anthony */
+#anthony-popup {
+    display: none;
+}
+
+.anthony-popup {
+    display: none;
+}
+
+.anthony-card {
+    cursor: pointer;
+    position: relative;
+}
+
+#anthony-popup:checked ~ .anthony-popup {
+    display: block;
+    position: fixed;
+    inset: 15% 0 0;
+    z-index: 1000;
+    background-color: white;
+    border-radius: 25px 25px 0 0;
+    padding: 30px;
+    overflow-y: auto;
+    background: var(--background-light);
+}
+
+.close-popup {
+    display: block;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.card-click-area {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
