@@ -177,36 +177,23 @@ main section {
 }
 
 /* MARK: De rij waarin de kaarten staan */
-.cards {
+.article {
     display: flex;
     gap: 16px;
     overflow-x: auto;
     overflow-y: hidden;
 }
 
-.cards .card {
+.article .card {
     flex-shrink: 0; /*zodat de kaartjes de breedte van de styleguid krijgen */
 }
 
-.cards::-webkit-scrollbar {
+.article::-webkit-scrollbar {
     display: none;
 }
 
 /* MARK: Alle kaarten krijgen dezelfde grootte */
 
-
-/* MARK: Anthony Martina */
-.anthony-card h3 {
-    font-size: 20px;
-}
-
-.anthony-card h4 {
-    padding-top: 8px;
-}
-
-.anthony-card .top p {
-    font-size: 16px;
-}
 
 
 /* MARK: De naam en knoppen bovenaan de kaart */
