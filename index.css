@@ -775,6 +775,15 @@ main {
     background: var(--background-light);
 }
 
+.anthony-block dl {
+    background: grey;
+    font-size: 14px;
+    font-size: 14px;
+    height: 100%;
+    width: 100%;
+    margin-inline: auto;
+}
+
 .close-popup {
     display: block;
     font-size: 32px;
