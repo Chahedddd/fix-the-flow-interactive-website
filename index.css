@@ -754,8 +754,25 @@ main {
     display: none;
 }
 
+.anthony-popup footer svg {
+    width: 20px;
+    height: 20px;
+}
+
 .anthony-popup {
     display: none;
+    overscroll-behavior: contain;
+    margin-bottom: 100px;
+}
+
+.anthony-popup .button-raised {
+    background-color: var(--text-blue); 
+    color: var(--text-lightest);
+}
+
+.anthony-popup footer {
+    margin-bottom: 40px;
+    height: 100px;
 }
 
 .anthony-card {
