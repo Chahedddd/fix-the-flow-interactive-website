@@ -65,20 +65,14 @@ header h1 {
 }
 
 .menu-knop {
-  position: fixed;
+  position: sticky;
   top: 1em;
   right: 1em;
   z-index: 20;
   border: none;
   background: none;
-  background: var(--background-light);
   border-radius: 0 0 1.5em 1.5em;
   z-index: 10;
-  margin-top: 1.2em;
-}
-
-.menu-knop svg {
-    position: sticky;
 }
 
 /* MARK: De inhoud van de pagina */
