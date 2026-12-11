@@ -37,7 +37,7 @@ header h1 {
     margin: 0;  
 }
 
-/* MARK JavaScript*/
+/* MARK Menu JavaScript*/
 .menu {
   position: fixed;
   top: 0;
@@ -74,29 +74,12 @@ header h1 {
   background: var(--background-light);
   border-radius: 0 0 1.5em 1.5em;
   z-index: 10;
-}
-
-.menu.open {
-  display: flex;
-}
-
-.menu a {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  gap: 10px;
-}
-
-.menu-knop {
-  position: fixed;
-  top: 1em;
-  right: 1em;
-  z-index: 20;
-  border: none;
-  background: none;
   margin-top: 1.2em;
 }
 
+.menu-knop svg {
+    position: sticky;
+}
 
 /* MARK: De inhoud van de pagina */
 main {
@@ -724,11 +707,13 @@ main {
 }
 
 .card .label-project {
-    background-color: var(--background-pink);
+    background-color: var(--text-green-light);
+    color: var(--text-lightest);
 }
 
 .card .label-internship {
-    background-color: var(--background-pink-light);
+    background-color: var(--text-green);
+    color: var(--text-lightest);
 }
 
 /* MARK: Question card labels */
@@ -748,6 +733,8 @@ main {
     line-height: 20px;
     background-color: var(--background-blue-light);
 }
+
+
 
 /* MARK: Pop-up Anthony */
 #anthony-popup {
