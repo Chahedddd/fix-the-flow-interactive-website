@@ -276,6 +276,10 @@ header > img {
     flex-shrink: 0;
 }
 
+header a {
+    background-color: transparent;
+}
+
 .menu-button {
     flex-shrink: 0;
 }
