@@ -697,7 +697,8 @@ main {
 }
 
 .card .label-project,
-.card .label-internship {
+.card .label-internship,
+.card .label-colleague {
     padding: 10px 14px;
     border-radius: 13px 13px 0 0;
     font-size: 16px;
@@ -705,13 +706,16 @@ main {
 }
 
 .card .label-project {
-    background-color: var(--text-green-light);
-    color: var(--text-lightest);
+    background-color: var(--background-green-light);
 }
 
 .card .label-internship {
-    background-color: var(--text-green);
-    color: var(--text-lightest);
+    background-color: var(--text-green-light);
+}
+
+/* MARK: Labels van alle Colleagues */
+.card .label-colleague {
+    background-color: var(--text-pink-light);
 }
 
 /* MARK: Question card labels */
@@ -720,7 +724,7 @@ main {
     border-radius: 13px 13px 0 0;
     font-size: 16px;
     line-height: 20px;
-    background-color: var(--background-blue);
+    background-color: var(--text-green-light);
 }
 
 /* MARK: Webinar card labels */
